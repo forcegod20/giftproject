@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enter Password 🔒</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f9a8d4, #f3e8ff);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Sparkle particles */
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ff69b4;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: sparkleFade 1s linear forwards;
+  }
+
+  @keyframes sparkleFade {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); }
+  }
+
+  .password-box {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1;
+    position: relative;
+  }
+
+  input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #ec4899;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    animation: pulseGlow 2s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px rgba(236,72,153,0.5); }
+    50% { box-shadow: 0 0 20px rgba(236,72,153,0.8); }
+    100% { box-shadow: 0 0 5px rgba(236,72,153,0.5); }
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236,72,153,0.4);
+  }
+
+  .error-msg {
+    color: red;
+    margin-top: 10px;
+    font-weight: bold;
+    display: none;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ec4899;
+  }
+</style>
+</head>
+<body>
+
+<div class="password-box">
+  <h1>ENTER PASSWORD TO OPEN UR GIFT 🎁</h1>
+  <input type="password" id="password-input" placeholder="Enter the secret password">
+  <button id="submit-btn">Submit</button>
+  <div class="error-msg" id="error-msg">Wrong password! Try again.</div>
+</div>
+
+<script>
+  const correctPassword = "mymommy"; // set your password here
+  const input = document.getElementById('password-input');
+  const btn = document.getElementById('submit-btn');
+  const errorMsg = document.getElementById('error-msg');
+
+  btn.addEventListener('click', () => {
+    if(input.value === correctPassword){
+      window.location.href = "home.html";
+    } else {
+      errorMsg.style.display = 'block';
+      input.value = '';
+    }
+  });
+
+  input.addEventListener('keypress', (e) => {
+    if(e.key === 'Enter'){
+      btn.click();
+    }
+  });
+
+  // ---- Floating hearts with sparkles ----
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+    document.body.appendChild(heart);
+
+    // Create sparkles
+    for(let i=0;i<3;i++){
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = (parseFloat(heart.style.left) + Math.random()*20 - 10) + 'px';
+      sparkle.style.top = (window.innerHeight - 50) + 'px';
+      sparkle.style.setProperty('--dx', (Math.random()*40 - 20) + 'px');
+      sparkle.style.setProperty('--dy', (-Math.random()*40) + 'px');
+      document.body.appendChild(sparkle);
+      setTimeout(()=>sparkle.remove(), 1000);
+    }
+
+    setTimeout(() => {
+      heart.remove();
+    }, parseFloat(heart.style.animationDuration)*1000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+

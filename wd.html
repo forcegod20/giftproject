@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Page ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Zeyada&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+body {
+  margin: 0;
+  font-family: 'Zeyada', cursive;
+  overflow: hidden;
+  background: #000;
+  color: white;
+}
+
+/* Star container */
+#star-container {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  z-index:0;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  width:2px; height:2px;
+  opacity:0.8;
+}
+
+.shooting-star {
+  position:absolute;
+  width:2px; height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  transform:rotate(45deg);
+}
+
+#app {
+  position: relative;
+  z-index:1;
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.step {
+  position:absolute;
+  top:50%; left:50%;
+  transform: translate(-50%,-50%);
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition: all 0.8s ease;
+  width: 90%; max-width: 800px;
+}
+
+.step.active { opacity:1; pointer-events:all; }
+
+/* Text card with floating + glow + shimmer */
+.text-card {
+  background: rgba(0,0,0,0.7);
+  padding: 35px 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(236,72,153,0.5), 0 0 30px rgba(255,255,255,0.2) inset;
+  display: inline-block;
+  max-width: 90%;
+  text-align: center;
+  position: relative;
+  transition: transform 0.5s ease;
+  overflow: hidden;
+}
+
+.text-card::after {
+  content:'';
+  position:absolute;
+  top:0; left:-75%;
+  width:50%; height:100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -75%; }
+  100% { left: 125%; }
+}
+
+/* Bold text */
+.text-card h1, .text-card h2, .text-card h3, .text-card p {
+  margin: 0.5em 0;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 5px #fff, 0 0 10px #ff69b4;
+}
+
+.emoji { font-size:3rem; margin-bottom:15px; display:inline-block; }
+
+.text-gradient {
+  background: linear-gradient(135deg,#ec4899,#f43f5e,#f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  text-shadow: 0 0 3px #fff;
+}
+
+.btn {
+  background: linear-gradient(135deg,#ec4899,#f43f5e);
+  color:white;
+  border:none;
+  padding:12px 24px;
+  border-radius:50px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 4px 15px rgba(236,72,153,0.3);
+  transition: all 0.3s ease;
+}
+
+.btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(236,72,153,0.4); }
+
+.slideshow img {
+  max-width:100%;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  margin-top:15px;
+}
+
+#play-game-btn { display:none; margin-top:15px; }
+</style>
+</head>
+<body>
+
+<div id="star-container"></div>
+
+<div id="app">
+  <!-- Step 1 -->
+  <div class="step active" id="step1">
+    <div class="text-card">
+      <div class="emoji">❤️</div>
+      <h1 class="text-4xl text-gradient">My Mommy</h1>
+      <p>i have something to show you ..</p>
+      <button class="btn" id="start-btn">Let's Go</button>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step" id="step2">
+    <div class="text-card">
+      <div class="emoji">😉</div>
+      <h2 class="text-3xl text-gradient">My Girl 😘💕</h2>
+      <p>you are my love, my world, my everything. your presence makes me happy, and your presence makes every moment speacial for me.</p>
+      <button class="btn" id="next-btn-2">What i love the most in you?</button>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step" id="step3">
+    <div class="text-card">
+      <h2 class="text-3xl text-gradient">i love 💝</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <div class="bg-black/50 p-4 rounded-xl">
+          <div class="emoji">✨</div>
+          <h3 class="text-xl font-bold text-pink-400">Your Kindness</h3>
+          <p>The way you take care of me is truly inspiring.</p>
+        </div>
+        <div class="bg-black/50 p-4 rounded-xl">
+          <div class="emoji">😊</div>
+          <h3 class="text-xl font-bold text-pink-400">Your Smile</h3>
+          <p>your smile is like the sunrise for me, It melts my worries away and makes my heart melt like chocolate. When you smiles at me, the whole world fades, and all I want is that moment with you to never end.</p>
+        </div>
+        <div class="bg-black/50 p-4 rounded-xl">
+          <div class="emoji">💖</div>
+          <h3 class="text-xl font-bold text-yellow-400">Your Presence</h3>
+          <p>convert my sad moments into happiness.</p>
+        </div>
+      </div>
+      <button class="btn mt-4" id="next-btn-3">A Little Surprise</button>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step" id="step4">
+    <div class="text-card">
+      <div class="emoji">📸</div>
+      <h2 class="text-3xl text-gradient">have a look at this...</h2>
+      <div class="slideshow">
+        <img src="photo1.jpg" id="slide-img">
+      </div>
+      <p class="mt-2 italic">It’s your smile that makes even the photos without me feel like we’re sharing the moment together. 🌸</p>
+      <button class="btn" id="next-btn-4">One Last Thing</button>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step" id="step5">
+    <div class="text-card">
+      <div class="emoji">😘</div>
+      <h2 class="text-3xl text-gradient">The Magic of Your Messages</h2>
+      <p>Sometimes your chats feel like the pages of a lovely book I want to read again and again. ❤️</p>
+      <button class="btn" id="confetti-btn">i love you💋</button>
+      <button class="btn" id="play-game-btn">Play Game 🎮</button>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="music2.mp3"></audio>
+
+<script>
+// Music
+const music = document.getElementById('bgMusic');
+
+// Stars and shooting stars
+const starContainer = document.getElementById('star-container');
+let stars = [], shootingStars = [];
+for(let i=0;i<150;i++){
+  const star = document.createElement('div');
+  star.classList.add('star');
+  star.style.top=Math.random()*100+'%';
+  star.style.left=Math.random()*100+'%';
+  star.style.width=Math.random()*3+1+'px';
+  star.style.height=star.style.width;
+  starContainer.appendChild(star);
+  stars.push({el:star, x:parseFloat(star.style.left), y:parseFloat(star.style.top), speed: Math.random()*0.2+0.05, opacity: Math.random()});
+}
+
+function createShootingStar(){
+  const s = document.createElement('div');
+  s.classList.add('shooting-star');
+  s.style.top = Math.random()*50 + '%';
+  s.style.left = '-5%';
+  s.style.width = Math.random()*2+1+'px';
+  s.style.height = s.style.width;
+  starContainer.appendChild(s);
+  shootingStars.push({el:s, x:-5, y:parseFloat(s.style.top), speed: Math.random()*5+5, opacity:1});
+}
+
+function animateStars(){
+  stars.forEach(s=>{
+    s.y += s.speed;
+    if(s.y>100){ s.y=0; s.x=Math.random()*100; }
+    s.el.style.top=s.y+'%';
+    s.el.style.left=s.x+'%';
+    s.el.style.opacity = 0.5 + 0.5*Math.sin(Date.now()*0.005 + s.x);
+  });
+
+  shootingStars.forEach((s,i)=>{
+    s.x += s.speed/50;
+    s.y += s.speed/50;
+    s.el.style.top=s.y+'%';
+    s.el.style.left=s.x+'%';
+    if(s.x>105){ s.el.remove(); shootingStars.splice(i,1); }
+  });
+
+  if(Math.random()<0.01) createShootingStar();
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// Floating text cards
+function floatCards(){
+  const cards = document.querySelectorAll('.text-card');
+  cards.forEach((card,i)=>{
+    const xOffset = Math.sin(Date.now()*0.001 + i)*5;
+    const yOffset = Math.cos(Date.now()*0.001 + i)*5;
+    card.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+  });
+  requestAnimationFrame(floatCards);
+}
+floatCards();
+
+// Step navigation
+let currentStep = 1;
+const steps = document.querySelectorAll('.step');
+function showStep(n){ steps.forEach(s=>s.classList.remove('active')); document.getElementById('step'+n).classList.add('active'); }
+
+// Step button events
+document.getElementById('start-btn').addEventListener('click', ()=>{
+  currentStep=2;
+  showStep(currentStep);
+  music.play();
+});
+document.getElementById('next-btn-2').addEventListener('click', ()=>{ currentStep=3; showStep(currentStep); });
+document.getElementById('next-btn-3').addEventListener('click', ()=>{ currentStep=4; showStep(currentStep); startSlideshow(); });
+document.getElementById('next-btn-4').addEventListener('click', ()=>{ currentStep=5; showStep(currentStep); });
+
+// Slideshow
+const slides = ['photo1.jpg','photo2.jpg','photo3.jpg','photo4.jpg','photo5.jpg'];
+let currentSlide = 0;
+const slideImg = document.getElementById('slide-img');
+function startSlideshow(){
+  setInterval(()=>{
+    currentSlide = (currentSlide+1)%slides.length;
+    slideImg.src = slides[currentSlide];
+  },2000);
+}
+
+// Confetti & Play Game
+document.getElementById('confetti-btn').addEventListener('click', ()=>{
+  confetti({particleCount:150, spread:70, origin:{y:0.6}});
+  document.getElementById('play-game-btn').style.display='inline-block';
+});
+
+document.getElementById('play-game-btn').addEventListener('click', ()=>{
+  window.location.href = "game.html";
+});
+</script>
+</body>
+</html>
+

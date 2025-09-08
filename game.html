@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play Game 🎮</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  body {
+    margin:0;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #0b0c1f, #000);
+    color: white;
+  }
+  #game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .bg-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    z-index: 1;
+  }
+  .heart {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 3;
+    transform-origin: center;
+  }
+  #score, #timer {
+    position: fixed;
+    top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 4;
+  }
+  #score { left: 20px; }
+  #timer { right: 20px; }
+  #back-btn {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    background: #ec4899;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 4;
+  }
+  #msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff69b4;
+    display: none;
+    text-align: center;
+    z-index: 5;
+  }
+  #msg button {
+    margin-top: 20px;
+    background: #ec4899;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<audio id="game-music" src="music3.mp3" autoplay loop></audio>
+<div id="game-container"></div>
+<div id="score">Score: 0</div>
+<div id="timer">Time: 60s</div>
+<div id="back-btn" onclick="window.location.href='wd.html'">Back</div>
+<div id="msg"></div>
+
+<script>
+const container = document.getElementById('game-container');
+const scoreEl = document.getElementById('score');
+const timerEl = document.getElementById('timer');
+const msgEl = document.getElementById('msg');
+
+let score = 0;
+const targetScore = 10; 
+let timeLeft = 60;
+let timerInterval;
+let gameOver = false;
+
+// ---- Background twinkling stars ----
+const bgStars = [];
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.classList.add('bg-star');
+  star.style.top = Math.random()*window.innerHeight + 'px';
+  star.style.left = Math.random()*window.innerWidth + 'px';
+  star.style.opacity = Math.random();
+  container.appendChild(star);
+  bgStars.push(star);
+}
+function animateBgStars(){
+  bgStars.forEach(star=>{
+    let opacity = parseFloat(star.style.opacity);
+    opacity += (Math.random()*0.02-0.01);
+    if(opacity<0) opacity=0;
+    if(opacity>1) opacity=1;
+    star.style.opacity = opacity;
+  });
+  if(!gameOver) requestAnimationFrame(animateBgStars);
+}
+animateBgStars();
+
+// ---- Timer ----
+function startTimer() {
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    timerEl.innerText = 'Time: ' + timeLeft + 's';
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      endGame(false);
+    }
+  },1000);
+}
+startTimer();
+
+// ---- Clickable heart objects ----
+function createHeartObject() {
+  if(gameOver) return;
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerText = '❤️';
+  heart.style.top = '0px';
+  heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+  container.appendChild(heart);
+
+  const speed = 1 + Math.random()*2;
+  let angle = 0;
+  let scale = 1;
+  let scaleDir = 0.02;
+
+  function moveHeart() {
+    if(gameOver) { heart.remove(); return;}
+    let top = parseFloat(heart.style.top);
+    top += speed;
+    if(top > window.innerHeight) {
+      top = -50;
+      heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+    }
+    heart.style.top = top + 'px';
+
+    // Rotate & pulse
+    angle += 3;
+    scale += scaleDir;
+    if(scale > 1.3 || scale < 0.7) scaleDir *= -1;
+    heart.style.transform = `rotate(${angle}deg) scale(${scale})`;
+
+    requestAnimationFrame(moveHeart);
+  }
+  moveHeart();
+
+  // Click event
+  heart.addEventListener('click', () => {
+    if(gameOver) return;
+    heart.remove();
+    score++;
+    scoreEl.innerText = 'Score: ' + score;
+    if(score >= targetScore) {
+      endGame(true);
+    } else {
+      createHeartObject();
+    }
+  });
+}
+
+// ---- End game ----
+function endGame(win) {
+  gameOver = true;
+  clearInterval(timerInterval);
+  document.querySelectorAll('.heart').forEach(h=>h.remove());
+  msgEl.style.display = 'block';
+  if(win){
+    msgEl.innerHTML = `🎉 You Won! 🎉<br>Every heart you caught reminds me of how you hold mine ❤️`;
+    confetti({
+      particleCount: 200,
+      spread: 100,
+      origin: { y: 0.6 },
+      colors: ['#ff0000', '#ff69b4', '#ffc0cb']
+    });
+  } else {
+    msgEl.innerHTML = `😢 Time's up! You Lost!<br><button onclick="retryGame()">Retry</button>`;
+  }
+}
+
+function retryGame() {
+  score = 0;
+  timeLeft = 60;
+  scoreEl.innerText = 'Score: 0';
+  timerEl.innerText = 'Time: 60s';
+  msgEl.style.display = 'none';
+  gameOver = false;
+  for(let i=0;i<5;i++) createHeartObject();
+  startTimer();
+}
+
+// Spawn initial hearts
+for(let i=0;i<5;i++) createHeartObject();
+</script>
+</body>
+</html>
